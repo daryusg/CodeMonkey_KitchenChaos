@@ -36,7 +36,24 @@ public class Player : MonoBehaviour
         //transform.position += moveDir * Time.deltaTime; //make allowance for the frame rate
         transform.position += moveDir * Time.deltaTime * moveSpeed; //...but it's a bit slow so adding a multiplier
 
+        //rotate Player accordingly
+        //transform.rotation //cm confused working with Quaternion
+        //or
+        //transform.eulerAngles
+        //or
+        //transform.LookAt (async point in front of the object)
+        //so instead uses...
+        if (moveDir != Vector3.zero) //chatgpt gave this to me as my player's, initially, facing backwards
+        {
+            //transform.forward = moveDir; //if jerky...
+            //transform.forward = Vector3.Lerp //movement with interpolation
+
+            float rotationSpeed = 9f; //increase the rotation speed
+            //transform.forward = Vector3.Slerp(transform.forward, moveDir, Time.deltaTime); //movement with spherical interpolation
+            transform.forward = Vector3.Slerp(transform.forward, moveDir, Time.deltaTime * rotationSpeed); //(as above) with normalised rotation
+        }
+        
         //Debug.Log(inputVector);
-        Debug.Log(Time.deltaTime);
+        //Debug.Log(Time.deltaTime);
     }
 }
